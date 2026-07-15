@@ -1,0 +1,9 @@
+{
+  "name": "ఇంగ్లీష్ నేర్చుకుందాం",
+  "short_name": "TelEng",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#00695c",
+  "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }]
+}

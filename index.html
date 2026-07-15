@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ఇంగ్లీష్ నేర్చుకుందాం</title>
+<meta name="theme-color" content="#00695c">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Noto Sans Telugu', -apple-system, sans-serif;
+    background: #f4f1ea; color: #1f2a28;
+    font-size: 20px; line-height: 1.5;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .screen { display: none; max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
+  .screen.active { display: block; }
+  h1 { font-size: 26px; color: #00695c; text-align: center; padding: 12px 0 4px; }
+  .sub { text-align: center; color: #5c6b68; font-size: 16px; margin-bottom: 20px; }
+  button { font-family: inherit; font-size: 20px; border: none; border-radius: 16px; cursor: pointer; min-height: 56px; }
+  .lesson-card {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    background: #fff; padding: 18px 16px; margin-bottom: 12px; text-align: left;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  .lesson-card .emoji { font-size: 32px; }
+  .lesson-card .info { flex: 1; }
+  .lesson-card .title { font-size: 21px; font-weight: 700; }
+  .level-badge { font-size: 13px; font-weight: 700; color: #fff; background: #f5a623; border-radius: 8px; padding: 1px 8px; }
+  .dots { font-size: 14px; color: #00897b; letter-spacing: 2px; }
+  .settings-btn { width: 100%; background: #e0ded6; padding: 16px; margin-top: 8px; }
+  .back { background: none; font-size: 18px; color: #00695c; min-height: 44px; padding: 8px 0; }
+  .card { background: #fff; border-radius: 20px; padding: 28px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .card .en { font-size: 34px; font-weight: 800; color: #10312c; }
+  .card .say { font-size: 24px; color: #b3541e; margin: 10px 0 6px; }
+  .card .te { font-size: 21px; color: #5c6b68; }
+  .speak-btn { width: 100%; background: #00695c; color: #fff; font-size: 24px; padding: 18px; margin: 22px 0 10px; }
+  .speak-btn:active { background: #004d43; }
+  .next-btn { width: 100%; background: #f5a623; color: #3d2b00; font-weight: 700; padding: 16px; }
+  .progress-txt { text-align: center; color: #5c6b68; font-size: 16px; margin: 14px 0; }
+  .option { display: block; width: 100%; background: #fff; padding: 18px 16px; margin-bottom: 12px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .option.correct { background: #c8e6c9; }
+  .option.wrong { background: #ffcdd2; }
+  .voice-btn { display: block; width: 100%; padding: 24px; margin-bottom: 14px; background: #fff; font-size: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .voice-btn.selected { background: #00695c; color: #fff; }
+  .big-emoji { font-size: 64px; text-align: center; margin: 20px 0; }
+  .score { font-size: 28px; font-weight: 800; text-align: center; color: #00695c; margin-bottom: 20px; }
+  .avatar { border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #f5a623; background: #fff; }
+  .teacher-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .teacher-row .avatar { width: 64px; height: 64px; flex-shrink: 0; }
+  .bubble {
+    position: relative; flex: 1; background: #fff; border-radius: 16px;
+    padding: 10px 14px; font-size: 17px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  .bubble::before {
+    content: ''; position: absolute; left: -8px; top: 24px;
+    border: 8px solid transparent; border-right-color: #fff; border-left: 0;
+  }
+  .bubble b { color: #00695c; }
+  .card-avatar { width: 44px; height: 44px; }
+  .done-avatar { display: block; width: 120px; height: 120px; margin: 16px auto; border-width: 4px; }
+  .mic-btn { width: 100%; background: #b3541e; color: #fff; font-size: 22px; padding: 16px; margin-bottom: 10px; }
+  .mic-btn.listening { background: #d32f2f; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+  .feedback { text-align: center; font-size: 19px; min-height: 30px; margin-bottom: 10px; }
+  .feedback .heard { color: #5c6b68; font-size: 16px; }
+  .feedback .good { color: #2e7d32; font-weight: 700; }
+  .feedback .retry { color: #b3541e; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div id="home" class="screen active">
+  <h1>ఇంగ్లీష్ నేర్చుకుందాం 🌟</h1>
+  <p class="sub">లెవెల్ 1 నుండి మొదలుపెట్టండి</p>
+  <div id="lesson-list"></div>
+  <button class="settings-btn" onclick="showSettings()">⚙️ గొంతు మార్చండి (Voice)</button>
+</div>
+
+<div id="lesson" class="screen">
+  <button class="back" onclick="showHome()">← వెనక్కి</button>
+  <div class="teacher-row">
+    <img class="avatar" id="teacher-img" alt="">
+    <div class="bubble" id="teacher-bubble"></div>
+  </div>
+  <p class="progress-txt" id="lesson-progress"></p>
+  <div class="card">
+    <div class="en" id="phrase-en"></div>
+    <div class="say" id="phrase-say"></div>
+    <div class="te" id="phrase-te"></div>
+  </div>
+  <button class="speak-btn" onclick="speakCurrent()">🔊 వినండి</button>
+  <button class="mic-btn" id="mic-btn" onclick="listen()">🎤 మీరు చెప్పండి</button>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" onclick="nextPhrase()">తర్వాత →</button>
+</div>
+
+<div id="quiz" class="screen">
+  <button class="back" onclick="showHome()">← వెనక్కి</button>
+  <p class="progress-txt" id="quiz-progress"></p>
+  <div class="card" style="margin-bottom:20px">
+    <div class="en" id="quiz-en"></div>
+  </div>
+  <button class="speak-btn" onclick="speakQuiz()">🔊 మళ్ళీ వినండి</button>
+  <p class="sub">దీని అర్థం ఏమిటి?</p>
+  <div id="quiz-options"></div>
+</div>
+
+<div id="done" class="screen">
+  <div class="big-emoji">🎉</div>
+  <img class="avatar done-avatar" id="done-img" alt="">
+  <h1 id="done-praise">చాలా బాగుంది!</h1>
+  <p class="score" id="done-score"></p>
+  <button class="speak-btn" onclick="showHome()">🏠 హోమ్‌కి వెళ్ళండి</button>
+</div>
+
+<div id="settings" class="screen">
+  <button class="back" onclick="showHome()">← వెనక్కి</button>
+  <h1>గొంతు ఎంచుకోండి</h1>
+  <p class="sub">ఇంగ్లీష్ మాటలు ఏ గొంతులో వినాలి?</p>
+  <button class="voice-btn" id="voice-female" onclick="setGender('female')">👩 స్త్రీ గొంతు</button>
+  <button class="voice-btn" id="voice-male" onclick="setGender('male')">👨 పురుష గొంతు</button>
+  <button class="next-btn" onclick="speak('Hello! Good morning!')">🔊 పరీక్షించండి</button>
+</div>
+
+<script src="logic.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
