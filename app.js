@@ -91,7 +91,8 @@ function showHome() {
       <span class="emoji">${l.emoji}</span>
       <span class="info"><span class="level-badge">లెవెల్ ${l.level}</span><br>
       <span class="title">${l.title}</span><br>
-      <span class="dots">${done ? `⭐ ${done.score}/${done.total} ✓` : `${t.name} నేర్పిస్తాడు`}</span></span>
+      <span class="dots">${done ? `⭐ ${done.score}/${done.total} ✓` : `${t.name} నేర్పిస్తాడు`}</span>
+      <span class="bar"><span class="bar-fill" style="width:${done ? Math.round(done.score / done.total * 100) : 0}%"></span></span></span>
       <img class="avatar card-avatar" src="${t.img}" alt="${t.name}">
     </button>`;
   }).join('');

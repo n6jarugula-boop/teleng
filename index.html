@@ -12,42 +12,48 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  :root { --teal: #00695c; --teal2: #00897b; --amber: #f5a623; --line: #e6e2d8; }
   body {
     font-family: 'Noto Sans Telugu', -apple-system, sans-serif;
-    background: #f4f1ea; color: #1f2a28;
+    background: linear-gradient(180deg, #f7f3ea 0%, #edf3f0 100%) fixed; color: #1f2a28;
     font-size: 20px; line-height: 1.5;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
   .screen { display: none; max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
-  .screen.active { display: block; }
-  h1 { font-size: 26px; color: #00695c; text-align: center; padding: 12px 0 4px; }
+  .screen.active { display: block; animation: rise .25s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  h1 { font-size: 26px; color: var(--teal); text-align: center; padding: 12px 0 4px; }
   .sub { text-align: center; color: #5c6b68; font-size: 16px; margin-bottom: 20px; }
-  button { font-family: inherit; font-size: 20px; border: none; border-radius: 16px; cursor: pointer; min-height: 56px; }
+  button { font-family: inherit; font-size: 20px; border: none; border-radius: 16px; cursor: pointer; min-height: 56px; transition: transform .1s ease; }
+  button:active { transform: scale(.97); }
   .lesson-card {
     display: flex; align-items: center; gap: 14px; width: 100%;
-    background: #fff; padding: 18px 16px; margin-bottom: 12px; text-align: left;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 16px; margin-bottom: 12px; text-align: left;
+    box-shadow: 0 4px 14px rgba(16,49,44,.07);
   }
   .lesson-card .emoji { font-size: 32px; }
   .lesson-card .info { flex: 1; }
   .lesson-card .title { font-size: 21px; font-weight: 700; }
-  .level-badge { font-size: 13px; font-weight: 700; color: #fff; background: #f5a623; border-radius: 8px; padding: 1px 8px; }
-  .dots { font-size: 14px; color: #00897b; letter-spacing: 2px; }
-  .settings-btn { width: 100%; background: #e0ded6; padding: 16px; margin-top: 8px; }
-  .back { background: none; font-size: 18px; color: #00695c; min-height: 44px; padding: 8px 0; }
-  .card { background: #fff; border-radius: 20px; padding: 28px 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .level-badge { font-size: 13px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #ffb84d, #f0940e); border-radius: 8px; padding: 1px 8px; }
+  .dots { font-size: 14px; color: var(--teal2); }
+  .bar { display: block; height: 8px; background: #e9e5da; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .bar-fill { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #26a69a, var(--teal)); }
+  .settings-btn { width: 100%; background: #e7e4da; padding: 16px; margin-top: 8px; }
+  .back { background: none; font-size: 18px; color: var(--teal); min-height: 44px; padding: 8px 0; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 20px; text-align: center; box-shadow: 0 6px 20px rgba(16,49,44,.08); }
   .card .en { font-size: 34px; font-weight: 800; color: #10312c; }
   .card .say { font-size: 24px; color: #b3541e; margin: 10px 0 6px; }
   .card .te { font-size: 21px; color: #5c6b68; }
-  .speak-btn { width: 100%; background: #00695c; color: #fff; font-size: 24px; padding: 18px; margin: 22px 0 10px; }
-  .speak-btn:active { background: #004d43; }
-  .next-btn { width: 100%; background: #f5a623; color: #3d2b00; font-weight: 700; padding: 16px; }
+  .speak-btn { width: 100%; background: linear-gradient(135deg, var(--teal2), var(--teal)); color: #fff; font-size: 24px; padding: 18px; margin: 22px 0 10px; box-shadow: 0 6px 16px rgba(0,105,92,.25); }
+  .next-btn { width: 100%; background: linear-gradient(135deg, #ffc266, var(--amber)); color: #3d2b00; font-weight: 700; padding: 16px; box-shadow: 0 4px 12px rgba(245,166,35,.3); }
   .progress-txt { text-align: center; color: #5c6b68; font-size: 16px; margin: 14px 0; }
-  .option { display: block; width: 100%; background: #fff; padding: 18px 16px; margin-bottom: 12px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  .option.correct { background: #c8e6c9; }
-  .option.wrong { background: #ffcdd2; }
-  .voice-btn { display: block; width: 100%; padding: 24px; margin-bottom: 14px; background: #fff; font-size: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  .voice-btn.selected { background: #00695c; color: #fff; }
+  .option { display: block; width: 100%; background: #fff; border: 1px solid var(--line); padding: 18px 16px; margin-bottom: 12px; text-align: center; box-shadow: 0 2px 8px rgba(16,49,44,.06); }
+  .option.correct { background: #c8e6c9; border-color: #9ccc9f; animation: pop .3s ease; }
+  @keyframes pop { 50% { transform: scale(1.04); } }
+  .option.wrong { background: #ffcdd2; border-color: #eba6ad; }
+  .voice-btn { display: block; width: 100%; padding: 24px; margin-bottom: 14px; background: #fff; border: 1px solid var(--line); font-size: 24px; box-shadow: 0 2px 8px rgba(16,49,44,.06); }
+  .voice-btn.selected { background: linear-gradient(135deg, var(--teal2), var(--teal)); color: #fff; }
   .big-emoji { font-size: 64px; text-align: center; margin: 20px 0; }
   .score { font-size: 28px; font-weight: 800; text-align: center; color: #00695c; margin-bottom: 20px; }
   .avatar { border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #f5a623; background: #fff; }
