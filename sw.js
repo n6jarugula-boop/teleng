@@ -1,5 +1,5 @@
 // ponytail: simple cache-first SW; bump VERSION on any file change to invalidate.
-const VERSION = 'teleng-v6';
+const VERSION = 'teleng-v7';
 const FILES = ['./', 'index.html', 'app.js', 'logic.js', 'lessons.js', 'manifest.webmanifest', 'icon-180.png',
   'img/arjun.jpg', 'img/siddhu.jpg'];
 

@@ -25,6 +25,20 @@ assert.equal(pickVoice([{ name: 'Samantha', lang: 'en-US' }], 'male').name, 'Sam
 // no English voices at all → null (app falls back to bare utterance with lang=en-IN)
 assert.equal(pickVoice([{ name: 'Kyoko', lang: 'ja-JP' }], 'female'), null);
 
+// --- pickTeluguVoice: prefers local Telugu voice, null when none installed ---
+const { pickTeluguVoice, speechText } = require('./logic.js');
+assert.equal(pickTeluguVoice([...iosVoices, { name: 'Geeta', lang: 'te-IN', localService: true }]).name, 'Geeta');
+assert.equal(pickTeluguVoice(iosVoices), null); // no Telugu voice → callers fall back to English praise
+assert.equal(pickTeluguVoice([]), null);
+assert.equal(pickTeluguVoice([
+  { name: 'RemoteTe', lang: 'te-IN' },
+  { name: 'Geeta', lang: 'te-IN', localService: true },
+]).name, 'Geeta'); // local (offline) wins
+
+// --- speechText: strips HTML + emoji, keeps Telugu and punctuation ---
+assert.equal(speechText('<b>అర్జున్</b>: నాతో చెప్పండి! 😊'), 'అర్జున్ : నాతో చెప్పండి!');
+assert.equal(speechText('సూపర్! అర్జున్ గర్వపడుతున్నాడు! ⭐'), 'సూపర్! అర్జున్ గర్వపడుతున్నాడు!');
+
 // --- makeQuiz: 3 unique options, contains the answer ---
 for (const lesson of LESSONS) {
   for (let i = 0; i < lesson.phrases.length; i++) {

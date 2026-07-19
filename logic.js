@@ -23,6 +23,20 @@ function pickVoice(voices, pref) {
   return en.slice().sort((a, b) => score(b) - score(a))[0];
 }
 
+// Best Telugu voice for the teacher lines; null when none installed (callers fall back).
+function pickTeluguVoice(voices) {
+  const te = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('te'));
+  if (!te.length) return null;
+  return te.slice().sort((a, b) => (b.localService ? 1 : 0) - (a.localService ? 1 : 0))[0];
+}
+
+// Bubble strings carry HTML + emoji; keep only what TTS should read (Telugu, spaces, punctuation).
+function speechText(s) {
+  return String(s).replace(/<[^>]*>/g, ' ')
+    .replace(/[^ఀ-౿\s.,!?:]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
 // Quiz for phrases[idx]: correct Telugu meaning + 2 wrong ones, shuffled.
 function makeQuiz(phrases, idx) {
   const others = phrases.filter((_, i) => i !== idx).map(p => p.te);
@@ -48,4 +62,4 @@ function scoreSpeech(target, heard) {
   return { score: t.length ? (t.length - missed.length) / t.length : 0, missed };
 }
 
-if (typeof module !== 'undefined') module.exports = { voiceGender, pickVoice, makeQuiz, scoreSpeech };
+if (typeof module !== 'undefined') module.exports = { voiceGender, pickVoice, pickTeluguVoice, speechText, makeQuiz, scoreSpeech };

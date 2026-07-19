@@ -57,6 +57,8 @@
   .big-emoji { font-size: 64px; text-align: center; margin: 20px 0; }
   .score { font-size: 28px; font-weight: 800; text-align: center; color: #00695c; margin-bottom: 20px; }
   .avatar { border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #f5a623; background: #fff; }
+  .avatar.talking { animation: talk .45s ease-in-out infinite alternate; }
+  @keyframes talk { to { transform: scale(1.07); box-shadow: 0 0 0 6px rgba(0,137,123,.25); } }
   .teacher-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .teacher-row .avatar { width: 64px; height: 64px; flex-shrink: 0; }
   .bubble {

@@ -20,6 +20,27 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
+// Teacher voice: Telugu TTS with per-kid pitch/rate so the boys sound distinct;
+// the avatar pulses while talking. Returns false when no Telugu voice is installed
+// so callers can fall back to the English praise.
+const TEACHER_VOICE = { arjun: { pitch: 1.25, rate: 1.0 }, siddhu: { pitch: 1.05, rate: 0.95 } };
+function teacherSpeak(text, teacher, imgId) {
+  if (!('speechSynthesis' in window)) return false;
+  if (!voices.length) loadVoices();
+  const v = pickTeluguVoice(voices);
+  if (!v) return false;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(speechText(text));
+  u.voice = v; u.lang = v.lang;
+  u.pitch = TEACHER_VOICE[teacher].pitch;
+  u.rate = TEACHER_VOICE[teacher].rate;
+  const img = document.getElementById(imgId);
+  u.onstart = () => img.classList.add('talking');
+  u.onend = u.onerror = () => img.classList.remove('talking');
+  speechSynthesis.speak(u);
+  return true;
+}
+
 // ---------- Speech recognition (she speaks, app corrects) ----------
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -46,7 +67,7 @@ function listen() {
     const kid = TEACHERS[cur.lesson.teacher].name;
     if (best.score >= 0.8) {
       fb.innerHTML = `<div class="good">⭐ చాలా బాగా చెప్పారు! ${kid} హ్యాపీ! 🎉</div>`;
-      speak('Excellent!');
+      if (!teacherSpeak('చాలా బాగా చెప్పారు!', cur.lesson.teacher, 'teacher-img')) speak('Excellent!');
     } else if (best.score >= 0.4) {
       fb.innerHTML = `<div class="retry">👍 మంచి ప్రయత్నం! ఈ పదాలు మళ్ళీ: <b>${best.missed.join(', ')}</b></div>
         <div class="heard">మీరు అన్నది: “${best.heard}”</div>`;
@@ -123,8 +144,10 @@ function startLesson(i) {
 function showPhrase() {
   const { lesson, idx } = cur;
   const t = TEACHERS[lesson.teacher];
+  const bubble = BUBBLES[idx % BUBBLES.length](t.name);
   document.getElementById('teacher-img').src = t.img;
-  document.getElementById('teacher-bubble').innerHTML = BUBBLES[idx % BUBBLES.length](t.name);
+  document.getElementById('teacher-bubble').innerHTML = bubble;
+  teacherSpeak(bubble, lesson.teacher, 'teacher-img');
   document.getElementById('lesson-progress').textContent = `${idx + 1} / ${lesson.phrases.length}`;
   document.getElementById('phrase-en').textContent = lesson.phrases[idx].en;
   document.getElementById('phrase-say').textContent = lesson.phrases[idx].say;
@@ -178,13 +201,13 @@ function answer(btn) {
 function finishLesson() {
   saveScore(cur.lesson.id, cur.score, cur.lesson.phrases.length);
   const t = TEACHERS[cur.lesson.teacher];
+  const praise = PRAISES[Math.floor(Math.random() * PRAISES.length)](t.name);
   document.getElementById('done-img').src = t.img;
-  document.getElementById('done-praise').textContent =
-    PRAISES[Math.floor(Math.random() * PRAISES.length)](t.name);
+  document.getElementById('done-praise').textContent = praise;
   document.getElementById('done-score').textContent =
     `${cur.score} / ${cur.lesson.phrases.length} సరైన జవాబులు`;
   show('done');
-  speak('Very good! Well done!');
+  if (!teacherSpeak(praise, cur.lesson.teacher, 'done-img')) speak('Very good! Well done!');
 }
 
 // ---------- Settings ----------
