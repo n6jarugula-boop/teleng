@@ -52,7 +52,7 @@ for (const lesson of LESSONS) {
 
 // --- lesson data sanity: every phrase has all three fields, telugu meanings unique per lesson ---
 for (const lesson of LESSONS) {
-  assert.equal(lesson.phrases.length, 30, `${lesson.id}: 30 phrases per level`);
+  assert.equal(lesson.phrases.length, 50, `${lesson.id}: 50 phrases per level`);
   for (const p of lesson.phrases) assert.ok(p.en && p.say && p.te, `${lesson.id}: incomplete phrase`);
   assert.equal(new Set(lesson.phrases.map(p => p.en)).size, lesson.phrases.length,
     `${lesson.id}: duplicate en phrases`);

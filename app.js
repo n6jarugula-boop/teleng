@@ -71,6 +71,7 @@ function listen() {
     } else if (best.score >= 0.4) {
       fb.innerHTML = `<div class="retry">👍 మంచి ప్రయత్నం! ఈ పదాలు మళ్ళీ: <b>${best.missed.join(', ')}</b></div>
         <div class="heard">మీరు అన్నది: “${best.heard}”</div>`;
+      setTimeout(() => speak(target), 600); // say the correct phrase aloud so she hears the fix, not just reads it
     } else {
       fb.innerHTML = `<div class="retry">మరోసారి విని, ప్రయత్నించండి 💪</div>
         <div class="heard">మీరు అన్నది: “${best.heard || '...'}”</div>`;
